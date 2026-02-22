@@ -1,0 +1,19 @@
+# Environment files
+.env
+
+# Data directory
+data/
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db

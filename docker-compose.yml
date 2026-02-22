@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  openclaw:
+    image: openclaw-git:latest
+    container_name: openclaw-git
+    command: ["node", "dist/entry.js", "gateway", "--port", "41441", "--allow-unconfigured", "--bind", "lan"]
+    ports:
+      - "41441:41441"
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - PORT=41441
+      - OPENCLAW_GATEWAY_HOST=0.0.0.0
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    networks:
+      - openclaw-git-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:41441/ >/dev/null 2>&1 && echo 'OK' || echo 'FAIL'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+networks:
+  openclaw-git-network:
+    driver: bridge
